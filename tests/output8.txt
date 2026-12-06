@@ -1,2 +1,12 @@
-Encrypted:   Kxnkgb kx bkgl
-Decrypted:   Attack at dawn
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Choose mode (1 - Encrypt, 2 - Decrypt): Enter your message: Enter keyword: Encrypted: 12345 !@#$%
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Goodbye!

@@ -1,2 +1,12 @@
-Encrypted:   ZABWXY
-Decrypted:   ABCXYZ
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Choose mode (1 - Encrypt, 2 - Decrypt): Enter your message: Enter keyword: Encrypted: RIJVS
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Goodbye!

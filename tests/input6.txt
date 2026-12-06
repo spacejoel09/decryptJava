@@ -1,2 +1,5 @@
-12345 !@#$%
-KEY
+2
+2
+Zincs, Pgvnu!
+SECRET
+0

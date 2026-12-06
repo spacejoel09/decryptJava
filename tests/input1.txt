@@ -1,2 +1,5 @@
-HELLO
-KEY
+1
+1
+Hello, World!
+3
+0

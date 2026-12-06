@@ -1,2 +1,5 @@
-ABCXYZ
-Z
+2
+1
+HELLO
+KEY
+0

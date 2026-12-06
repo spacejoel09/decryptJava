@@ -1,91 +1,84 @@
-# Vigenere Cipher (Java)
+# Text Encryption & Decryption Tool (Java)
 
-A clean, console-based Java implementation of the classic **Vigenere Cipher** for encrypting and decrypting English text while preserving letter case, spaces, and punctuation.
-## Overview
+A console-based Java application for encrypting and decrypting text messages using classical symmetric cryptography algorithms: the **Caesar Cipher** and the **Vigenère Cipher**.
 
-The Vigenere cipher is a polyalphabetic substitution cipher that encrypts text using a repeating keyword. Unlike the Caesar cipher (which shifts every letter by the same amount), the Vigenere cipher shifts each letter by a different amount based on the corresponding letter of the keyword.
+---
 
-## Key Features
+## Functionalities
+- **Caesar Cipher:** Encrypts and decrypts text using a user-specified integer shift value (supports positive, negative, and wrap-around shifts).
+- **Vigenère Cipher:** Encrypts and decrypts text using a repeating alphabetic keyword (`A–Z`), automatically normalizing the key.
+- **Interactive Console Interface:** Menu-driven loop allowing users to choose the algorithm, mode (Encrypt / Decrypt), input message, and key.
+- **Format & Case Preservation:** Preserves original uppercase/lowercase letters, spaces, digits, and punctuation marks.
+- **Input Validation & Error Handling:** Gracefully handles invalid menu selections, non-integer Caesar shifts, and invalid Vigenère keywords without crashing.
 
-* **Case Preservation:** Maintains original uppercase (`A–Z`) and lowercase (`a–z`) formatting.
-* **Non-Alphabetic Handling:** Spaces, numbers, and punctuation marks remain unchanged without advancing the keyword index.
-* **Key Normalization:** Automatically strips non-alphabetic characters and converts the keyword to uppercase (`normalizeKey`).
-* **Input Validation:** Throws an `IllegalArgumentException` if the provided keyword contains no valid English letters (`A–Z`).
+---
 
-## How It Works
+## How the Algorithms Work
 
-1. **Alphabet Indexing (0-based):**
-   Each English letter is mapped to a zero-based index (`A = 0`, `B = 1`, ..., `Z = 25`).
+### 1. Caesar Cipher
+Every letter in the plaintext is shifted by a fixed number of positions $k$ down or up the 26-letter English alphabet (`A = 0` ... `Z = 25`):
+- **Shift Normalization:** $k_{norm} = ((k \bmod 26) + 26) \bmod 26$
+- **Encryption:** $C_i = (P_i + k_{norm}) \bmod 26$
+- **Decryption:** $P_i = (C_i - k_{norm} + 26) \bmod 26$
 
-2. **Key Normalization & Cycling:**
-   The keyword is cleaned (`"k e y 123!"` $\rightarrow$ `"KEY"`) and repeated cyclically over the letters of the input text using modulo arithmetic (`keyIndex % normalizedKey.length()`).
+### 2. Vigenère Cipher
+A polyalphabetic substitution cipher where each letter is shifted by a variable amount determined by the corresponding character of a repeating keyword:
+- **Key Normalization:** Strips non-alphabetic characters and converts to uppercase (e.g., `"k e y 123!"` $\rightarrow$ `"KEY"`).
+- **Encryption:** $C_i = (P_i + K_i) \bmod 26$
+- **Decryption:** $P_i = (C_i - K_i + 26) \bmod 26$
 
-3. **Encryption Formula:**
-   $$C_{i} = (P_{i} + K_{i}) \pmod{26}$$
-   *(Shifts the plaintext letter forward by the keyword letter's index.)*
+*(Non-alphabetic characters are appended directly to the output without advancing the Vigenère keyword index.)*
 
-4. **Decryption Formula:**
-   $$P_{i} = (C_{i} - K_{i} + 26) \pmod{26}$$
-   *(Shifts the ciphertext letter backward, adding 26 before modulo to prevent negative results.)*
-
-## Example Trace
-
-* **Plaintext:** `HELLO`
-* **Keyword:** `KEY` (`K = 10`, `E = 4`, `Y = 24`)
-
-| Plaintext | Index | Key Char | Shift | Calculation | Ciphertext |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **H** | 7 | K | +10 | `(7 + 10) % 26 = 17` | **R** |
-| **E** | 4 | E | +4 | `(4 + 4) % 26 = 8` | **I** |
-| **L** | 11 | Y | +24 | `(11 + 24) % 26 = 9` | **J** |
-| **L** | 11 | K | +10 | `(11 + 10) % 26 = 21` | **V** |
-| **O** | 14 | E | +4 | `(14 + 4) % 26 = 18` | **S** |
-
-* **Encrypted Output:** `RIJVS`
-* **Decrypted Output:** `HELLO`
+---
 
 ## Project Structure
-
 ```text
-.
-├── Main.java          # Core cipher logic and console interface
-└── tests/
-    └── input1.txt     # Sample input file for automated testing
+├── src/
+│   └── Main.java      # Source code with Caesar, Vigenere, and interactive CLI menu
+├── tests/             # 10 paired input/output test cases (normal & edge cases)
+│   ├── input1.txt
+│   ├── output1.txt
+│   └── ...
+└── README.md          # Project documentation
 ```
 
-## Compilation & Execution
+---
 
-1. **Compile the program:**
+## Getting Started
+
+### Prerequisites
+- Java Development Kit (**JDK 8** or higher — or **JDK 11+** to run source files directly via `java src/Main.java`)
+
+### Compilation & Execution
+1. Compile the program:
    ```bash
-   javac Main.java
+   javac src/Main.java
+   ```
+2. Run interactively:
+   ```bash
+   java -cp src Main
+   ```
+3. Run an automated test file:
+   ```bash
+   java -cp src Main < tests/input1.txt > tests/output1.txt
    ```
 
-2. **Run interactively:**
-   ```bash
-   java Main
-   ```
-
-3. **Or run using a test file:**
-   ```bash
-   java Main < tests/input1.txt
-   ```
-
-## Sample Run
-
+### Sample Interaction
 ```text
-Enter your word
-Hello, World!
-Enter your key word
-SECRET
-Encrypted:   Zincs, Pgvnu!
-Decrypted:   Hello, World!
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: 2
+Choose mode (1 - Encrypt, 2 - Decrypt): 1
+Enter your message: Hello, World!
+Enter keyword: SECRET
+Encrypted: Zincs, Pgvnu!
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: 0
+Goodbye!
 ```
-
-## Edge Cases Covered
-
-* Keywords longer than the plaintext (`HI` + `VERYLONGKEY`)
-* Zero-shift keys (`A`) and maximum-shift wrap-around keys (`Z`)
-* Strings containing only numbers and symbols (`12345 !@#$%`)
-* Empty input strings
-* Unnormalized keywords with spaces, digits, and lowercase letters (`"k e y 123!"`)
-* Invalid keywords without Latin characters (throws `IllegalArgumentException`)

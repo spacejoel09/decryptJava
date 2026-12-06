@@ -1,2 +1,5 @@
-Z
-B
+1
+1
+Hello
+abc
+0

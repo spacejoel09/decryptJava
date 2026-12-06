@@ -1,1 +1,12 @@
-Exception in thread "main" java.lang.IllegalArgumentException: Key word must be in range of A-Z
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Choose mode (1 - Encrypt, 2 - Decrypt): Enter your message: Enter keyword: Error: Key word must contain at least one letter (A-Z)
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Goodbye!

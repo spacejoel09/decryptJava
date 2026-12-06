@@ -1,2 +1,12 @@
-Encrypted:   12345 !@#$%
-Decrypted:   12345 !@#$%
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Choose mode (1 - Encrypt, 2 - Decrypt): Enter your message: Enter keyword: Decrypted: Hello, World!
+
+=== Cryptography Tool ===
+1. Caesar Cipher
+2. Vigenere Cipher
+0. Exit
+Choose an algorithm: Goodbye!
