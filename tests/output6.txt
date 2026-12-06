@@ -1,0 +1,2 @@
+Encrypted:   12345 !@#$%
+Decrypted:   12345 !@#$%
