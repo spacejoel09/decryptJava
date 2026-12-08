@@ -16,7 +16,6 @@ public class Main {
         if (!isEncrypt) {
             normalizedShift = -normalizedShift;
         }
-
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);

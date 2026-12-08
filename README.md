@@ -3,7 +3,14 @@
 A console-based Java application for encrypting and decrypting text messages using classical symmetric cryptography algorithms: the **Caesar Cipher** and the **Vigenère Cipher**.
 
 ---
+## Perared By: Niiazov Amanbek SCA-25A
 
+## Presentation, Video Link
+[Click Here](https://drive.google.com/drive/folders/1hpiagRtSj7WAVpF2SZHz2ePT2O4h6tt5?usp=sharing)
+
+Description
+This Decryption/Encryption project is about Vigenere Cipher, and Caesar.
+---
 ## Functionalities
 - **Caesar Cipher:** Encrypts and decrypts text using a user-specified integer shift value (supports positive, negative, and wrap-around shifts).
 - **Vigenère Cipher:** Encrypts and decrypts text using a repeating alphabetic keyword (`A–Z`), automatically normalizing the key.
@@ -43,13 +50,17 @@ A polyalphabetic substitution cipher where each letter is shifted by a variable 
 ```
 
 ---
-
+## Screenshots
+![img.png](img.png)
+![img_1.png](img_1.png)
+![img_2.png](img_2.png)
+---
 ## Getting Started
 
 ### Prerequisites
 - Java Development Kit (**JDK 8** or higher — or **JDK 11+** to run source files directly via `java src/Main.java`)
 
-### Compilation & Execution
+### Compilation & Execution || Tests
 1. Compile the program:
    ```bash
    javac src/Main.java
